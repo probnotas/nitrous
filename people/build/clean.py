@@ -1,0 +1,6 @@
+# clean.py TAG   Takes the grain out of a baked picture with Blender's own denoiser, writes tex/TAG_clean.png
+import bpy,sys,os,numpy as np
+P=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); tag=sys.argv[-1]; a=np.load(P+'/tex/%s_baked.npy'%tag).astype('f')[::-1]; N=a.shape[0]
+bpy.ops.wm.read_factory_settings(use_empty=True); S=bpy.context.scene; im=bpy.data.images.new('b',N,N,float_buffer=True); im.colorspace_settings.name='Linear Rec.709'; im.pixels.foreach_set(np.dstack([a,np.ones((N,N),'f')]).ravel()); im.update()
+g=bpy.data.node_groups.new('c','CompositorNodeTree'); S.compositing_node_group=g; g.interface.new_socket('Image',in_out='OUTPUT',socket_type='NodeSocketColor'); i=g.nodes.new('CompositorNodeImage'); i.image=im; d=g.nodes.new('CompositorNodeDenoise'); o=g.nodes.new('NodeGroupOutput'); g.links.new(i.outputs[0],d.inputs[0]); g.links.new(d.outputs[0],o.inputs[0])
+c=bpy.data.objects.new('c',bpy.data.cameras.new('c')); S.collection.objects.link(c); S.camera=c; S.render.engine='BLENDER_WORKBENCH'; S.render.resolution_x=S.render.resolution_y=N; S.render.use_compositing=True; S.view_settings.view_transform='Standard'; S.render.image_settings.file_format='PNG'; S.render.filepath=P+'/tex/%s_clean.png'%tag; bpy.ops.render.render(write_still=True); print('CLEANED',tag)

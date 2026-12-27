@@ -1,0 +1,14 @@
+// a machine is played by a formula: what a picture costs at some sharpness, and a screen that shows one at every beat of its own
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Pace } from '../src/pace.js';
+const HZ60 = 1000 / 60, plays = (p, cost, seconds, { on = 0, screen = HZ60, from = 0, hiccup = () => 0 } = {}) => { let t = from, changes = 0, slow = 0, n = 0; while (t < from + seconds * 1000) { if (p.tick(t, on, false)) changes++; const took = Math.max(1, Math.ceil((cost(p.sharp) + hiccup(n)) / screen - 1e-6)) * screen; if (took > screen * 1.01) slow++; n++; t += took; } return { changes, slow: slow / n, t }; };
+test('a fast machine stays at full sharpness', () => { const p = new Pace(); assert.equal(plays(p, s => 4 + 5 * s * s, 60).changes, 0); assert.equal(p.sharp, 1); });
+test('a slow one gets smooth within four seconds and stays there', () => { const p = new Pace(), cost = s => 5 + 28 * s * s; const a = plays(p, cost, 4); const b = plays(p, cost, 60, { from: a.t }); assert.ok(cost(p.sharp) <= HZ60, `still ${cost(p.sharp).toFixed(1)} ms`); assert.ok(b.slow < .15, `${(b.slow * 100).toFixed(0)} % slow pictures after that`); });
+test('what it learns while loading makes the first song smooth from the start', () => { const p = new Pace(), cost = s => 5 + 16 * s * s; p.learn(1, cost(1), cost(.6), .6); assert.ok(cost(p.fit[1]) <= 12.1); const r = plays(p, cost, 4, { on: 1 }); assert.equal(r.slow, 0); });
+test('hiccups do not make the picture blurry', () => { const p = new Pace(); p.learn(1, 11, 7, .6); plays(p, s => 6 + 5 * s * s, 2, { on: 0 }); const r = plays(p, s => 6 + 5 * s * s, 40, { on: 1, from: 2000, hiccup: n => n < 14 && n % 3 === 0 ? 90 : n % 11 === 0 ? 20 : 0 }); assert.equal(r.changes, 0); assert.equal(p.sharp, 1); });
+test('a guess that was too low goes up again', () => { const p = new Pace(); p.fit[1] = .6; plays(p, s => 4 + 8 * s * s, 60, { on: 1 }); assert.equal(p.sharp, 1); });
+test('the lights and the white room each keep their own sharpness', () => { const p = new Pace(); p.learn(1, 33, 15, .6); assert.equal(p.sharp, 1); assert.ok(p.tick(10, 1, false)); const lit = p.sharp; assert.ok(lit < 1); assert.ok(p.tick(20, 0, false)); assert.equal(p.sharp, 1); assert.ok(p.tick(30, 1, false)); assert.equal(p.sharp, lit); });
+test('a slow screen is not taken for a slow machine', () => { for (const hz of [30, 48, 50]) { const p = new Pace(); plays(p, s => 6 * s * s, 40, { screen: 1000 / hz }); assert.equal(p.sharp, 1, hz + ' Hz'); } });
+test('it never gets blurrier than half', () => { const p = new Pace(); plays(p, s => 20 + 90 * s * s, 60); assert.ok(p.sharp >= .5); });
+test('coming back to the page does not count as slow', () => { const p = new Pace(); let t = 0; for (let i = 0; i < 400; i++) { t += i % 50 ? HZ60 : 5000; p.tick(t, 0, false); } assert.equal(p.sharp, 1); });

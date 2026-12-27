@@ -1,0 +1,20 @@
+{
+  "name": "music-room-site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview",
+    "atlas": "node scripts/atlas.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "dependencies": {
+    "@sparkjsdev/spark": "^2.4.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5"
+  }
+}

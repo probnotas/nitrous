@@ -1,0 +1,7 @@
+.env
+.env.*
+node_modules/
+dist/
+.DS_Store
+# large files fetched from Atlas; their IDs are kept in atlas/state.json
+atlas/downloads/

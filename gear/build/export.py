@@ -1,0 +1,12 @@
+# export.py OUT.glb   The gear's shape for the site. uv: its spot on the picture. uv1: which part it is (whole number, the list is in gear.py) plus where on its face, for what the site draws or lights
+import bpy, sys, os, numpy as np; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from plan import ROOT
+out = sys.argv[sys.argv.index('--') + 1]; bpy.ops.wm.open_mainfile(filepath=ROOT + '/gear/gear.blend', use_scripts=False); o = bpy.data.objects['GEAR']; me = o.data; n = len(me.loops); vi = np.empty(n, 'i'); me.loops.foreach_get('vertex_index', vi); id_ = np.empty(len(me.vertices), 'f'); me.attributes['id'].data.foreach_get('value', id_)
+get = lambda k: (lambda a: (me.uv_layers[k].data.foreach_get('uv', a), a.reshape(-1, 2))[1])(np.empty(n * 2, 'f')); at, part = get('atlas').copy(), np.clip(get('part'), 0, 1).copy(); i = id_[vi]; two = np.stack([i + np.where(i > 0, .02 + .96 * part[:, 0], 0), part[:, 1]], 1)
+# where the recorder's panel lies on the picture, for pack.py: a spot (u, v, 1) on the panel times this is a spot on the picture
+import json; F = ROOT + '/gear/spots.json'; S = json.load(open(F)); O, X, Y, Z = [np.array((q[0], -q[2], q[1])) for q in S['recorder']]; best = max((p for p in me.polygons if p.area > .02 and np.array(p.normal) @ Z > .999 and abs((np.array(me.vertices[p.vertices[0]].co) - O) @ Z) < .002), key=lambda p: p.area); q = np.array([me.vertices[me.loops[i].vertex_index].co[:] for i in best.loop_indices]) - O
+K, *_ = np.linalg.lstsq(np.c_[q @ X, q @ Y, np.ones(len(q))], at[list(best.loop_indices)], rcond=None); S['panel'] = K.round(6).tolist(); json.dump(S, open(F, 'w'), indent=0)
+for k in [u.name for u in me.uv_layers]: me.uv_layers.remove(me.uv_layers[k])
+for k, a in (('spot', at), ('part', two)): u = me.uv_layers.new(name=k); u.data.foreach_set('uv', a.astype('f').ravel())
+for k in [a.name for a in me.attributes if a.name in ('id', 'dens', 'need')]: me.attributes.remove(me.attributes[k])
+me.materials.clear(); [q.select_set(q == o) for q in bpy.context.scene.objects]; bpy.context.view_layer.objects.active = o
+bpy.ops.export_scene.gltf(filepath=out, export_format='GLB', use_selection=True, export_apply=False, export_normals=False, export_texcoords=True, export_materials='NONE', export_animations=False, export_yup=True, export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=7, export_draco_position_quantization=15, export_draco_texcoord_quantization=16); print('SHAPE wrote %d KB' % (os.path.getsize(out) // 1024))

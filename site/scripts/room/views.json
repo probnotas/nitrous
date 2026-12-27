@@ -1,0 +1,22 @@
+{
+  "note": "Where each picture of the room is taken from. three.js space: metres, Y up. l r t b are the picture's edges at 1 m away. 'views' are for the wide shot, 'way' for the camera's flight into his eyes (scripts/room/way.mjs works those out; 'place' is where on way.webp each one is), 'empty' is the bare room, for walls and floor no other picture shows.",
+  "views": [
+    {"name": "wide", "position": [0, 1.12, 3.3], "target": [0, 1.12, 0], "l": -0.687805, "r": 0.671545, "t": 0.307317, "b": -0.457724, "size": [2508, 1411], "samples": 64},
+    {"name": "tall", "position": [0, 1.12, 3.3], "target": [0, 1.12, 0], "l": -0.42, "r": 0.42, "t": 0.62, "b": -0.78, "size": [960, 1600], "samples": 48},
+    {"name": "left", "position": [-1.15, 1.5, 2.3], "target": [0.15, 0.85, -1.6], "l": -0.95, "r": 0.95, "t": 0.55, "b": -0.55, "size": [1900, 1100], "samples": 48},
+    {"name": "right", "position": [1.15, 1.5, 2.3], "target": [-0.15, 0.85, -1.6], "l": -0.95, "r": 0.95, "t": 0.55, "b": -0.55, "size": [1900, 1100], "samples": 48}
+  ],
+  "way": [
+    {"name": "way1", "e": 0.162, "position": [0.3771, 1.238, 2.4361], "target": [0.078, 1.1145, 0.4624], "l": -0.9211, "r": 0.8487, "t": 0.5729, "b": -0.7668, "size": [884, 670], "samples": 40, "place": [3188, 1016, 884, 670]},
+    {"name": "way2", "e": 0.3239, "position": [0.7633, 1.3763, 1.5794], "target": [0.0035, 1.0353, -0.2389], "l": -1.0579, "r": 0.9846, "t": 0.6243, "b": -0.8203, "size": [1022, 722], "samples": 40, "place": [2632, 1988, 1022, 722]},
+    {"name": "way3", "e": 0.4433, "position": [1.0043, 1.4825, 0.9321], "target": [-0.2207, 0.9347, -0.5509], "l": -1.2158, "r": 1.1187, "t": 0.6712, "b": -0.9076, "size": [1168, 790], "samples": 40, "place": [1448, 1988, 1168, 790]},
+    {"name": "way4", "e": 0.5455, "position": [1.0932, 1.5593, 0.3445], "target": [-0.4999, 0.7921, -0.5899], "l": -1.5146, "r": 1.3349, "t": 0.7394, "b": -1.0392, "size": [1424, 890], "samples": 40, "place": [8, 1988, 1424, 890]},
+    {"name": "way5", "e": 0.6393, "position": [1.0538, 1.6134, -0.1997], "target": [-0.6779, 0.6129, -0.2075], "l": -1.9, "r": 1.8356, "t": 0.8118, "b": -1.1724, "size": [1868, 992], "samples": 40, "place": [8, 8, 1868, 992]},
+    {"name": "way6", "e": 0.7245, "position": [0.8944, 1.6454, -0.671], "target": [-0.4675, 0.5842, 0.3384], "l": -1.8758, "r": 1.9, "t": 0.8294, "b": -1.082, "size": [1888, 956], "samples": 40, "place": [8, 1016, 1888, 956]},
+    {"name": "way7", "e": 0.8013, "position": [0.5934, 1.5951, -0.9899], "target": [-0.2108, 0.6528, 0.5802], "l": -1.5807, "r": 1.6665, "t": 0.8479, "b": -1.1192, "size": [1624, 984], "samples": 40, "place": [1892, 8, 1624, 984]},
+    {"name": "way8", "e": 0.878, "position": [0.3237, 1.4459, -0.7802], "target": [-0.1989, 0.5275, 0.9179], "l": -1.1845, "r": 1.3347, "t": 0.8095, "b": -1.0845, "size": [1260, 946], "samples": 40, "place": [1912, 1016, 1260, 946]},
+    {"name": "seat", "e": 1, "position": [-0.03, 1.29, -0.47], "target": [-0.03, 0.3361, 1.2879], "l": -1.32, "r": 1.4, "t": 1.1, "b": -1.0, "size": [2176, 1680], "samples": 40}
+  ],
+  "sheet": [4096, 2912],
+  "empty": {"name": "empty", "position": [0, 1.12, 3.3], "target": [0, 1.12, 0], "l": -0.95, "r": 0.95, "t": 0.62, "b": -0.78, "size": [1600, 1179], "samples": 48}
+}

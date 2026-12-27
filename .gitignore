@@ -1,0 +1,51 @@
+# Secrets
+.env
+.env.*
+
+.DS_Store
+node_modules/
+dist/
+__pycache__/
+*.pyc
+*.blend1
+
+# Full songs you put in yourself. They belong to the artist, so they never go to GitHub
+/site/public/songs/*
+!/site/public/songs/README.txt
+
+# Work files: GitHub takes no file over 100 MB, and these are 6 GB together
+/people/*
+!/people/build/
+/gear/*
+!/gear/build/
+!/gear/README.md
+!/gear/spots.json
+!/gear/gear.blend
+/opening/raw/
+/realistic-room/*
+!/realistic-room/build/
+!/realistic-room/realistic-room.blend
+!/realistic-room/room-final.png
+/site/shots/*
+!/site/shots/nitrous-filmed.jpg
+/site-backup-*/
+/site-work/
+
+# The synth's original files, private notes, and pictures that belong to others
+/synth/
+/CLAUDE.md
+/.claude/
+/.mcp.json
+/reference/
+/room.png
+
+# The first version and older tries. The site doesn't use them
+/index.html
+/music-room.blend
+/music-room.glb
+/music-room-glb.zip
+/site/atlas/
+/site/test/atlas.test.mjs
+/site/splat-check.html
+/site/public/music-room.glb
+/site/public/room/

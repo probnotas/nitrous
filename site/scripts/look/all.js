@@ -1,0 +1,3 @@
+// loads every helper: await (await import('/scripts/look/all.js')).default()
+const FILES = import.meta.glob(['./*.js', '!./all.js'], { query: '?raw', import: 'default' });
+export default async function () { for (let i = 0; i < 300 && !window.__room; i++) await new Promise(r => setTimeout(r, 100)); if (!window.shots) { for (const f of ['t', 'song', 'flash', 'look', 'pose', 'flight', 'real', 'beat', 'gait']) { const s = document.createElement('script'); s.textContent = await FILES[`./${f}.js`](); document.head.append(s); } await hearAll(); } document.getElementById('load').style.display = 'none'; __room.deck.quiet = true; big(1.25); return 'ready'; }

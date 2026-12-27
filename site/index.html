@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>NITROUS · Don Toliver</title>
+<meta name="claude:search" content="An interactive 3D player for Don Toliver's album NITROUS, set in an all-white music lab. It opens with a short film: a train rushes through a dark station and leaves a masked figure with braids on the platform across the tracks, among people in white. He walks up to you through a low hall lit by rows of white tubes, a step on every beat, and breathes in. Then a red passage flies by faster and faster, time all but stops in front of a white light, and the word NITROUS slams in with the first song and opens onto the lab. There he spends half of his time at the synth and the rest working the gear on his tall table: the pads and knobs of a sampler, the faders and keys of a cassette recorder, his head nodding deep on the beat all the while. Now and then he steps back onto the open floor behind it and takes in the music, on the beat. Up to three people in white suits and orange visors work around him, coming and going by the sides. The tape reels turn while music plays, and smoke rises behind him with the drums. Press play and the camera swings round and settles in behind his eyes: his hands on the synth, and right above it a pane of liquid glass standing on the desk, with the album cover and the player on the left and the album's 16 songs on the right. The Room button takes you back to the wide view while the music runs on.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/album/nitrous-small.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=News+Cycle:wght@700&display=swap">
+<link rel="preload" as="font" type="font/ttf" href="/fonts/911porschav3.ttf" crossorigin>
+<style>
+@font-face{font-family:"911 Porscha";src:url(/fonts/911porschav3.ttf) format("truetype");font-display:block}
+:root{color-scheme:light;--ink:#14171a;--soft:#4d565c;--spring:cubic-bezier(.175,.885,.32,1.275);--glide:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:linear-gradient(#dfe6e9 0,#eef2f4 45%,#fbfcfc 62%,#fff);color:var(--ink);font:700 14px/1.4 "News Cycle","News Gothic","Trade Gothic","Arial Narrow",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+/* one lettering for everything: News Cycle Bold, in capitals and spaced wide, as in reference/text/listen-now.png. It sits a little low on its line, so words in buttons are lifted, and the space after their last letter is taken off again */
+button,input{font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit}#find span,#back span,#apple span{top:-.06em;margin-right:-.12em}
+/* and one word has its own: NITROUS is always in 911 Porscha (Iconian Fonts, see fonts/911porschav3.txt). Its letters are about 9.4 times as wide together as the size says */
+.nitrous{display:block;font-family:"911 Porscha","News Cycle",sans-serif;font-weight:400;letter-spacing:0;line-height:1;white-space:nowrap}
+button{cursor:pointer;border:0;padding:0;background:none;min-height:44px;-webkit-tap-highlight-color:transparent}
+h1,h2,p,ol{margin:0;padding:0}
+:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body class="plain door">
+<style>
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation;cursor:pointer}
+/* the door: a black page with the word on it, which fills up while the studio loads. Then it asks for a click, because sound needs one, and the opening begins (intro.js) */
+#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;background:#050408;color:#f4f2fa;transition:opacity .7s;--in:0;--out:0}
+#load.done,#load.gone{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .7s,visibility 0s .7s}#load.gone{transition:opacity 0s .76s,visibility 0s .76s}#load.gone>:not(h1){opacity:0;transition:opacity .22s}
+#load h1{font-size:min(8.2vw,150px);background:linear-gradient(90deg,#ffffff1c calc(var(--out)*100% - 3%),#fff calc(var(--out)*100%),#fff 34%,#b98cff 78%,#8b3dff calc(var(--in)*100% - .4%),#ffffff1c calc(var(--in)*100%)),#050408;-webkit-background-clip:text;background-clip:text;color:transparent;padding:.04em .02em;filter:drop-shadow(0 0 34px #8b3dff59)}
+#load.broken h1{--in:1}#load p{margin-top:20px;font-size:15px;letter-spacing:.42em;margin-right:-.42em}#msg{color:#a9a2bb;font-size:12px;padding:0 24px;margin-top:44px;min-height:18px}
+#ways{display:grid;justify-items:center;gap:8px;margin-top:22px;min-height:112px}#load.ready #ways{animation:rise .8s var(--glide) both}@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+#start{height:58px;padding:0 44px;border-radius:29px;font-size:17px;color:#fff;background:linear-gradient(#ffffff2e,#ffffff12);box-shadow:inset 0 1px .6px #ffffffa6,inset 0 -1px .6px #ffffff3d,inset 0 0 0 1px #ffffff1f,0 0 46px #8b3dff80;transition:transform .5s var(--spring),box-shadow .4s}#start:hover{box-shadow:inset 0 1px .6px #ffffffd9,inset 0 -1px .6px #ffffff66,inset 0 0 0 1px #ffffff33,0 0 74px #9a4dffc4}#start:active{transform:scale(1.08)}
+#start span,#skip span,#out span{position:relative;top:-.06em;margin-right:-.12em;white-space:nowrap}#skip{padding:0 18px;font-size:12px;color:#a9a2bb}#skip:hover{color:#fff}#load :focus-visible,#out:focus-visible{outline-color:#c9a4ff}
+#out{position:fixed;right:max(22px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));padding:0 14px;font-size:12px;color:#ffffffb0;opacity:0;visibility:hidden;transition:opacity .4s}#out:hover{color:#fff}.film #out{opacity:1;visibility:visible;transition-delay:1s}
+.door #dock,.film #dock,.film #back{opacity:0!important;visibility:hidden!important}.door #dock,.film #dock{transform:translate(-50%,90px)}.film #stage{cursor:default}
+</style>
+<canvas id="stage" aria-label="A white music lab. A figure in a white mask and suit stands at a table full of studio gear and plays a purple synth while a crew in white works around them"></canvas>
+<button id="out"><span>Skip</span></button>
+<div id="load"><h1 class="nitrous">NITROUS</h1><p>Don Toliver</p><span id="msg">Setting up the studio</span><div id="ways" hidden><button id="start"><span>Start</span></button><button id="skip"><span>Skip intro</span></button></div></div>
+<style>
+/* everything glass. glass.js draws the glass itself, along with the room; what is here is what goes on it. Without the 3D room (.plain) the browser frosts it instead */
+.plain .glass{background:linear-gradient(#ffffffb8,#f1f5f7a8);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #ffffff90,inset 1px 0 0 #0000001c,inset -1px 0 0 #0000001c,0 2px 8px #0000001a,0 12px 28px -6px #00000029}
+.ic{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;transition:transform .5s var(--spring)}
+.ic svg,#back svg{position:relative;width:20px;height:20px;fill:currentColor}
+/* a light that follows the pointer inside a button, and a springy press */
+.ic::before,#find::before,#back::before,.row::before{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at var(--x,50%) var(--y,50%),#fff,#fff0 72%);opacity:0;transition:opacity .42s}
+.ic:hover::before,#find:hover::before,#back:hover::before{opacity:.75}
+.ic:active,#find:active,#back:active{transform:scale(1.13);transition-duration:.18s}
+.go{background:linear-gradient(#3b4247,#0d1012 55%,#1b1f22);color:#fff;box-shadow:inset 0 1px .6px #ffffff8c,inset 0 -1px .6px #ffffff4d,inset 0 0 7px #ffffff26,0 1px 2px #00000040,0 5px 12px -2px #00000052}.go::before{background:radial-gradient(circle at var(--x,50%) var(--y,50%),#ffffff70,#fff0 72%)}
+#dock{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:8px 10px 8px 8px;border-radius:32px;width:min(540px,calc(100vw - 24px));height:64px;transition:opacity .3s,transform .45s var(--glide),visibility .45s,color .5s}
+#dock.off{opacity:0;visibility:hidden;transform:translate(-50%,90px)}
+#dock img{width:48px;height:48px;border-radius:24px;flex:none;object-fit:cover}
+#now{flex:1;padding:0 8px;line-height:1.2}
+#now strong,#now span,#what strong,#what span,.row strong,.row small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#now strong{font-size:15px}#now span{color:var(--soft);font-size:11.5px}
+#find{position:relative;margin-left:4px;padding:0 17px;border-radius:22px;background:#ffffff73;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px #ffffff66,0 1px 3px #00000014;font-size:13.5px;flex:none;transition:transform .5s var(--spring)}#find span{position:relative}
+#back{position:fixed;left:28px;top:26px;display:flex;align-items:center;gap:8px;height:48px;padding:0 20px 0 14px;border-radius:24px;font-size:13.5px;transition:opacity .35s,transform .5s var(--spring),visibility .35s,color .5s}#back span{position:relative}
+#back.off{opacity:0;visibility:hidden;transform:translateX(-18px)}
+@media(max-width:560px){#prev{display:none}#now{padding:0 4px 0 6px}#now strong{font-size:13.5px;letter-spacing:.08em}#now span{font-size:11px;letter-spacing:.08em}#find{padding:0 13px;margin-left:2px}#back{left:12px;top:max(12px,env(safe-area-inset-top))}}@media(max-width:350px){#next{display:none}#now strong{font-size:12.5px;letter-spacing:.06em}}@media(max-height:480px){#back{left:12px;top:8px}#dock{bottom:10px}}
+</style>
+<button id="back" class="glass off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg><span>Room</span></button>
+<div id="dock" class="glass">
+ <img src="/album/nitrous-small.webp" alt=""><div id="now" aria-live="polite"><strong id="nt"></strong><span id="na"></span></div>
+ <button class="ic" id="prev" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+ <button class="ic go" id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path id="pp" d="M8 4.5v15l12-7.5z"/></svg></button>
+ <button class="ic" id="next" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M16 5h3v14h-3zM4 5l11 7-11 7z"/></svg></button>
+ <button id="find"><span>Songs</span></button>
+</div>
+<style>
+/* the landscape player. In the 3D room main.js stands it on the desk, right behind the synth; without the room it sits in the middle of the page */
+#win{--pad:12px;--r:30px;position:fixed;left:50%;top:44%;width:min(900px,calc(100vw - 24px));height:min(400px,calc(100vh - 130px));transform:translate(-50%,-50%);display:grid;grid-template-columns:auto minmax(0,1fr);border-radius:var(--r)}
+#win.off{visibility:hidden}
+#win.stands{left:0;top:0;transform-origin:0 0;will-change:transform}
+/* left: the album cover, and on it a bar of glass with the player for the song that is on */
+#cover{position:relative;height:calc(100% - 2*var(--pad));aspect-ratio:1;margin:var(--pad);container-type:inline-size}
+#cover img{display:block;opacity:0;width:100%;height:100%;object-fit:cover;border-radius:calc(var(--r) - var(--pad))}.plain #cover img{opacity:1}
+#deck{position:absolute;left:8px;right:8px;bottom:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:7px 8px 6px 14px;border-radius:20px}
+#what{line-height:1.2}#what strong{font-size:15px}#what span{font-size:11.5px;color:var(--soft)}
+#keys{display:flex;gap:2px}
+#line{grid-column:1/-1;display:flex;align-items:center;gap:9px;margin-right:6px;font-size:11.5px;letter-spacing:.06em;color:var(--soft);font-variant-numeric:tabular-nums}
+#seek{flex:1;appearance:none;-webkit-appearance:none;height:22px;margin:0;border-radius:11px;background:linear-gradient(90deg,var(--ink) var(--at,0%),#14171a2e 0) center/100% 4px no-repeat;cursor:pointer}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:14px;border-radius:7px;background:linear-gradient(#fff,#f3f6f7);box-shadow:0 1px 4px #00000040,inset 0 1px 0 #fff;transition:transform .4s var(--spring)}#seek:active::-webkit-slider-thumb{transform:scale(1.25)}
+#seek::-moz-range-thumb{width:22px;height:14px;border:0;border-radius:7px;background:#fff;box-shadow:0 1px 4px #00000040}
+@container (max-width:300px){#t0,#t1{display:none}#what strong{font-size:13px;letter-spacing:.08em}#what span{font-size:11px;letter-spacing:.08em}#line{margin-right:4px}}@container (max-width:250px){#vprev{display:none}#deck{padding:7px 4px 6px 11px;column-gap:6px}#what strong{font-size:12px;letter-spacing:.06em}}
+/* right: the album's songs */
+#pick{display:flex;flex-direction:column;min-width:0;min-height:0;padding:var(--pad) var(--pad) 0 6px}
+#top{display:flex;align-items:center;gap:8px;padding:4px 0 6px 12px}
+#top div{flex:1;container-type:inline-size}h2{font-size:min(29px,13.2cqw)}#top p{margin-top:6px;font-size:11.5px;line-height:1.3;color:var(--soft)}
+#apple{position:relative;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;font-size:12px;color:var(--ink);text-decoration:none;white-space:nowrap}#apple span{position:relative;line-height:1.35;border-bottom:1px solid #14171a59}#apple:hover span{border-color:var(--ink)}
+#songs{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#14171a40 #0000;padding:4px 0 20px;-webkit-mask-image:linear-gradient(#0000,#000 10px,#000 calc(100% - 34px),#0000);mask-image:linear-gradient(#0000,#000 10px,#000 calc(100% - 34px),#0000)}
+#list{position:relative;list-style:none}
+/* the pill of glass that slides to the song that is on */
+#on{position:absolute;left:0;right:0;top:0;height:46px;border-radius:16px;background:linear-gradient(#ffffffa6,#ffffff59);box-shadow:inset 0 1.2px .5px #fff,inset 0 -1px .5px #ffffffc0,inset 1px 0 .5px #0000000f,inset -1px 0 .5px #0000000f,0 1px 2px #0000000f,0 5px 14px -4px #00000026;transition:transform .55s cubic-bezier(.3,1.35,.45,1)}
+.row{position:relative;display:flex;gap:10px;align-items:center;width:100%;height:46px;padding:0 14px 0 6px;border-radius:16px;text-align:left}.row::before{background:radial-gradient(160px circle at var(--x,50%) var(--y,50%),#ffffffb0,#fff0)}.row:hover::before{opacity:1}
+.row>*{position:relative}.row i{width:30px;flex:none;text-align:center;font-style:normal;font-size:12px;letter-spacing:.04em;color:var(--soft);font-variant-numeric:tabular-nums}
+.row div{flex:1;line-height:1.25}.row strong{font-size:14.5px}.row small{font-size:11px;color:var(--soft)}.row em{font-style:normal;font-size:12px;letter-spacing:.06em;color:var(--soft);font-variant-numeric:tabular-nums}
+/* three little bars that dance in place of the number while the song is on */
+.row b{display:none;justify-content:center;align-items:flex-end;gap:2.5px;height:15px}.row b u{width:3px;height:100%;border-radius:1.5px;background:var(--ink);transform-origin:50% 100%;transform:scaleY(.25)}
+.on .row[aria-current] b{display:flex}.on .row[aria-current] s{display:none}.row s{text-decoration:none}
+.on .row b u{animation:hop .9s infinite alternate ease-in-out}.on .row b u:nth-child(2){animation-duration:.63s;animation-delay:-.3s}.on .row b u:nth-child(3){animation-duration:.77s;animation-delay:-.55s}@keyframes hop{to{transform:scaleY(1)}}
+#about{padding:12px 14px 6px;font-size:10.5px;line-height:1.6;letter-spacing:.08em;color:var(--soft)}#about a{color:inherit}
+/* the lamps are down while music plays: the glass goes dark and the words on it light. The bar on the cover stays as it is, the cover is white */
+#dock,#back,#win,#deck{color:var(--ink)}#win,#deck{transition:color .5s}
+.night #dock,.night #back,.night #win{--ink:#f6f7fa;--soft:#c3c8d2}.night #deck{--ink:#14171a;--soft:#4d565c}
+.night #find{background:#ffffff26;box-shadow:inset 0 1px 0 #ffffff5c,inset 0 0 0 1px #ffffff1f}
+.night #on{background:linear-gradient(#ffffff3d,#ffffff1f);box-shadow:inset 0 1px .5px #ffffff73,inset 0 0 0 1px #ffffff12,0 5px 14px -4px #00000066}
+.night #dock .go{background:linear-gradient(#fff,#dde1e8);color:#0d1012;box-shadow:0 1px 2px #00000059,0 5px 14px -2px #00000073}
+.night #dock .ic:not(.go)::before,.night #find::before,.night #back::before,.night #close::before{background:radial-gradient(circle at var(--x,50%) var(--y,50%),#ffffff59,#fff0 72%)}.night .row::before{background:radial-gradient(160px circle at var(--x,50%) var(--y,50%),#ffffff2e,#fff0)}
+.night #apple span{border-color:#ffffff66}#t0,#t1{min-width:2.5em}#t1{text-align:right}.night #songs{scrollbar-color:#ffffff4d #0000}
+#win.tall{--pad:10px;--r:26px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+#win.tall #cover{width:auto;height:var(--h,190px);aspect-ratio:auto;margin-bottom:4px}#win.tall .row small{letter-spacing:.085em}#win.tall #pick{padding:0 var(--pad)}#win.tall #apple{padding:0 8px}@media(max-width:480px){#win.tall #clips:not([hidden]) .by,#win.tall .by:has(+#clips:not([hidden])){display:none}}@media(max-width:350px){#win.tall #top p{font-size:10.5px;letter-spacing:.06em}#win.tall #apple{padding:0 2px}#win.tall .row small{letter-spacing:.06em}}
+</style>
+<section id="win" class="glass off" role="dialog" aria-label="Player for the album Nitrous by Don Toliver">
+ <div id="cover"><img src="/album/nitrous.webp" alt="Album cover: a man in white leans on a white race car, hand to his face">
+  <div id="deck" class="glass"><div id="what" aria-live="polite"><strong id="vt"></strong><span id="va"></span></div>
+   <div id="keys"><button class="ic" id="vprev" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+   <button class="ic go" id="vplay" aria-label="Play"><svg viewBox="0 0 24 24"><path id="vpp" d="M8 4.5v15l12-7.5z"/></svg></button>
+   <button class="ic" id="vnext" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M16 5h3v14h-3zM4 5l11 7-11 7z"/></svg></button></div>
+   <div id="line"><span id="t0"></span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Place in the song"><span id="t1"></span></div></div>
+ </div>
+ <div id="pick">
+  <div id="top"><div><h2 class="nitrous">NITROUS</h2><p><span class="by">Don Toliver</span><span id="clips"><span class="by">, </span>30-second clips</span></p></div><a id="apple" target="_blank" rel="noopener"><span>Apple Music</span></a>
+   <button class="ic" id="close" aria-label="Put the player away"><svg viewBox="0 0 24 24"><path d="m6 4.6 6 6 6-6L19.4 6l-6 6 6 6-1.4 1.4-6-6-6 6L4.6 18l6-6-6-6z"/></svg></button></div>
+  <div id="songs"><ol id="list"></ol><p id="about"><span id="from">Clips provided courtesy of iTunes. </span>Movement data from <a href="https://mocap.cs.cmu.edu" target="_blank" rel="noopener">mocap.cs.cmu.edu</a>, created with funding from NSF EIA-0196217.</p></div>
+ </div>
+</section>
+<audio id="own" crossorigin="anonymous" preload="none"></audio>
+
+<script type="module" src="/src/main.js"></script>
+</body></html>

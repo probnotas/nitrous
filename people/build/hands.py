@@ -1,0 +1,7 @@
+# hands.py   quick close-up of the player's hands, to tune nails and creases
+import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from stage import *
+bpy.ops.wm.read_factory_settings(use_empty=True); S=bpy.context.scene; got=bring('player1',[((0,0,0),0)],0); rig=next(o for o in got if o.type=='ARMATURE'); h=next(o for o in got if o.type=='MESH' and o['mat']=='skin'); handmarks(h,rig); S.frame_set(40)
+w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True; next(n for n in w.node_tree.nodes if n.type=='BACKGROUND').inputs[0].default_value=(.75,.75,.75,1); l=bpy.data.objects.new('l',bpy.data.lights.new('l','AREA')); l.data.energy=14; l.data.size=1; l.location=(.5,-1,2.2); S.collection.objects.link(l); l.rotation_euler=(V((0,-.3,.85))-l.location).to_track_quat('-Z','Y').to_euler()
+c=bpy.data.objects.new('c',bpy.data.cameras.new('c')); S.collection.objects.link(c); S.camera=c; c.location=(.62,-.75,1.42); c.rotation_euler=(V((.0,-.33,.86))-c.location).to_track_quat('-Z','Y').to_euler(); c.data.lens=85
+S.render.engine='CYCLES'; pr=bpy.context.preferences.addons['cycles'].preferences; pr.compute_device_type='METAL'; pr.get_devices(); [setattr(d,'use',d.type=='METAL') for d in pr.devices]; S.cycles.device='GPU'; S.cycles.samples=24; S.cycles.use_denoising=True; S.render.resolution_x=1000; S.render.resolution_y=640; S.view_settings.view_transform='Standard'; S.render.filepath=P+'/tests/hands.png'; bpy.ops.render.render(write_still=True); print('HANDS done')
