@@ -6,6 +6,7 @@ import {loadSynth} from './synth.js';
 import {loadGear} from './gear.js';
 import {Glass} from './glass.js';
 import {album,songs,Deck} from './songs.js';
+import {clips} from './clips.js';
 import {softShadows} from './shadow.js';
 import {Show} from './show.js';
 import {lamps} from './light.js';
@@ -167,9 +168,9 @@ intro?.rehearse(()=>frame(0),()=>learn(2));learn(1);learn(0);pace.on=show.down=0
 clock.getDelta();// a new size empties the canvas, so that comes before the picture is drawn
 R.setAnimationLoop(()=>{if(waiting){clock.getDelta();return}if(pace.tick(performance.now(),intro?.on&&!intro.gone?2:+(show.down>0),document.hidden))size();frame()});stands=true;document.body.classList.remove('plain');win.classList.add('stands');document.fonts?.ready.then(size);
 // the door. Sound needs a click anyway, so the opening waits for one
-const enter_=()=>{waiting=false;deck.file=null;$('load').classList.add('done');document.body.classList.remove('door')};
-if(intro){waiting=true;deck.fetch();$('load').classList.add('ready');$('msg').textContent='Turn the sound up';$('ways').hidden=false;$('start').focus({preventScroll:true});$('skip').onclick=enter_;
- $('start').onclick=()=>{if(intro.on)return;try{deck.prime();score=new Score(deck.cx);score.play();deck.meet(score.last)}catch(e){console.error(e);score=null}waiting=false;document.body.classList.replace('door','film');$('load').classList.add('gone');intro.begin()};
+let black_=()=>{};const enter_=()=>{waiting=false;black_();deck.file=null;$('load').classList.add('done');document.body.classList.remove('door')};
+if(intro){waiting=true;deck.fetch();black_=clips($('load'),album.films);$('load').classList.add('ready');$('msg').textContent='Turn the sound up';$('ways').hidden=false;$('start').focus({preventScroll:true});$('skip').onclick=enter_;
+ $('start').onclick=()=>{if(intro.on)return;black_();try{deck.prime();score=new Score(deck.cx);score.play();deck.meet(score.last)}catch(e){console.error(e);score=null}waiting=false;document.body.classList.replace('door','film');$('load').classList.add('gone');intro.begin()};
  $('out').onclick=()=>{const t=score?.skip();if(t)deck.meet(t);intro.skip()};
  // whoever looks at another page in the middle of it misses nothing: the sound waits, and the picture goes by the sound
  document.addEventListener('visibilitychange',()=>{if(intro.on&&!intro.sung&&score)document.hidden?deck.cx.suspend():deck.cx.resume()})}else enter_();

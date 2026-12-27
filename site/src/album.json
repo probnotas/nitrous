@@ -1,6 +1,10 @@
 {
   "t": "NITROUS", "a": "Don Toliver", "year": 2026, "id": 6842594048,
   "link": "https://music.apple.com/us/album/nitrous/6842594048",
+  "films": [
+    {"t": "VOGUE", "id": 6844315058, "link": "https://music.apple.com/us/music-video/vogue-feat-tame-impala-fka-twigs/6844315058", "clip": "https://video-ssl.itunes.apple.com/itunes-assets/Video221/v4/2c/e5/69/2ce56954-e50a-5169-202d-b1e6a5f78b01/mzvf_15367764154694082041.1920w.h264lc.U.p.m4v"},
+    {"t": "Let's Get Back", "id": 6843170471, "link": "https://music.apple.com/us/music-video/lets-get-back/6843170471", "clip": "https://video-ssl.itunes.apple.com/itunes-assets/Video221/v4/08/72/bd/0872bdcb-628d-61b2-8857-f313db0d1b0c/mzvf_9530659415707568165.1920w.h264lc.U.p.m4v"}
+  ],
   "songs": [
     {"n": 1, "t": "CENTERSTAGE", "s": 135, "bpm": 156, "beat": 0.1, "feel": "54545354445353443454535553586767756544444343655444555467658767776530999999859", "hit": 0.874, "id": 6842594051, "clip": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b2/65/f7/b265f737-4e92-894c-4fd7-3a6956769d55/mzaf_5297028774151029963.plus.aac.p.m4a"},
     {"n": 2, "t": "VOGUE", "f": "Tame Impala & FKA twigs", "s": 188, "bpm": 129, "beat": 0.865, "feel": "88898879888998798879987988799888888998798889987988799869887996", "id": 6842594052, "clip": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/58/eb/c0/58ebc056-29b3-6730-25f4-74fe6fe3cba2/mzaf_14048131015687696632.plus.aac.p.m4a"},

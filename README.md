@@ -32,7 +32,7 @@ The large Blender files and renders behind these are too big for GitHub, so the 
 ## Credits
 This is an unofficial fan project. It isn't made by or connected to Don Toliver or his label. The songs and the album cover belong to their owners.
 
-- Song previews: provided courtesy of iTunes
+- Song and video previews: provided courtesy of iTunes
 - Movement data: [mocap.cs.cmu.edu](https://mocap.cs.cmu.edu), created with funding from NSF EIA-0196217
 - Bodies: based on Blender Studio's Human Base Meshes (CC0)
 - Lettering: 911 Porscha by Daniel Zadorozny, [Iconian Fonts](http://www.iconian.com) (free for non-commercial use), and News Cycle
